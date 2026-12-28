@@ -3589,5 +3589,19 @@
    "rập"
   ],
   "moi": true
+ },
+ "duong_may": {
+  "ten": "đường may",
+  "tu_khoa": [
+   "đường may"
+  ],
+  "moi": true
+ },
+ "tay": {
+  "ten": "tay",
+  "tu_khoa": [
+   "tay"
+  ],
+  "moi": true
  }
 }
