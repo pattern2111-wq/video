@@ -3603,5 +3603,13 @@
    "tay"
   ],
   "moi": true
+ },
+ "sai_canh_soi": {
+  "ten": "sai canh sợi",
+  "tu_khoa": [
+   "sai canh sợi",
+   "rập giấy"
+  ],
+  "moi": true
  }
 }
