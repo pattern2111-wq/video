@@ -121,12 +121,17 @@ def main():
                 name = (names[i] if i < len(names) else '').strip()
                 if not name or name in ('-', 'bỏ', 'bo'):
                     continue
-                out = remove_bg(part)
-                if info.get('grid'):
-                    out = drop_edge_bits(out)
+                raw = kws[i] if i < len(kws) else []
+                giu_nen = any(khong_dau(k).strip() == 'giu nen' for k in raw)
+                if giu_nen:
+                    out = part.convert('RGBA')
+                else:
+                    out = remove_bg(part)
+                    if info.get('grid'):
+                        out = drop_edge_bits(out)
                 key = slug(name)
                 save_small(out, os.path.join(KHO, key + '.png'))      # cùng tên = thay ảnh cũ
-                extra = [k.strip() for k in (kws[i] if i < len(kws) else []) if k.strip()]
+                extra = [k.strip() for k in raw if k.strip() and khong_dau(k).strip() != 'giu nen']
                 tk = [name.lower()] + [k.lower() for k in extra]
                 meta[key] = {'ten': name, 'tu_khoa': list(dict.fromkeys(tk)), 'moi': True}
                 print('Thêm vào kho:', key, tk)
