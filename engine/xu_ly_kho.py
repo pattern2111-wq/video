@@ -123,7 +123,7 @@ def main():
                     continue
                 raw = kws[i] if i < len(kws) else []
                 giu_nen = any(khong_dau(k).strip() == 'giu nen' for k in raw)
-                if giu_nen:
+                if giu_nen or not info.get('grid'):
                     out = part.convert('RGBA')
                 else:
                     out = remove_bg(part)
