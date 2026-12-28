@@ -95,7 +95,7 @@ Mở địa chỉ, nhập mật khẩu là dùng được. Từ đó, mỗi lầ
 
 ### Bước 6. Thay thương hiệu
 
-Bản này đang mang tên Du Học Hải Dương và Bùi Văn Bắc. Trước khi đăng video của bạn, hãy thay:
+Bản này đang mang tên Hội Pattern và Bùi Văn Bắc. Trước khi đăng video của bạn, hãy thay:
 
 - **Logo:** `engine/assets/logo.png`
 - **Bàn tay cầm bút có chữ:** `engine/assets/hand.png` và `hand_to.png`
@@ -246,4 +246,4 @@ Hãy tham khảo cách chia thư mục của kho https://github.com/kenhgt247/vi
 
 Bạn có thể chép kho về để học và dùng thử cho riêng mình. Kho chưa gắn giấy phép mã nguồn mở, nên nếu muốn dùng mã hoặc hình để kinh doanh hay phát hành lại, hãy mở một **Issue** để hỏi trước.
 
-Khi đăng video của bạn, hãy thay tên và logo Du Học Hải Dương, Bùi Văn Bắc bằng của bạn (xem Bước 6).
+Khi đăng video của bạn, hãy thay tên và logo Hội Pattern, Bùi Văn Bắc bằng của bạn (xem Bước 6).
