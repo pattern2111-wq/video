@@ -3582,5 +3582,12 @@
    "học tốt",
    "tương lai tốt"
   ]
+ },
+ "rap": {
+  "ten": "rập",
+  "tu_khoa": [
+   "rập"
+  ],
+  "moi": true
  }
 }
