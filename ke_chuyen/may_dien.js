@@ -1323,8 +1323,8 @@ const NUT_KET = () => CHE === 'yt' ? ['Thích', 'Đăng ký', 'Lưu', 'Chia sẻ
 function nhanKenh(tl, S) { const gc = GC ? (GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC) : '';
   if (NHAN === 'tren') { if (CH) TT(CH, 540, 46, 34, { col: '#4b4542' }); if (gc) TX(gc, 540, 88, 24, { w: 500, col: '#857c73' }); return; }
   if (NHAN === 'huy' && S.co !== 'ket' && !S.hai && CHE !== 'yt') { const y = QY + 78, ten = 'Hội Pattern · Chuyện ngành may', mo = 1 - cl((T - 3) / .4); // sau 3 giây chỉ còn hình tròn
-    if (mo > 0) { const w = voiFont(FTT, () => { g.font = `800 38px ${FTT}`; return g.measureText(ten).width; }) + 150; g.save(); g.globalAlpha = mo; R(34, y - 42, w, 84, '#fffdf6', 7); const of = FT; FT = FTT; TX(ten, 34 + 92 + (w - 92) / 2, y + 2, 38, { w: 800 }); FT = of; g.restore(); }
-    anhBac(76, y, 58); }
+    if (mo > 0) { const w = voiFont(FTT, () => { g.font = `700 28px ${FTT}`; return g.measureText(ten).width; }) + 112; g.save(); g.globalAlpha = mo * .65; R(34, y - 30, w, 60, '#fffdf6', 4); const of = FT; FT = FTT; TX(ten, 34 + 68 + (w - 68) / 2, y + 2, 28, { w: 700 }); FT = of; g.restore(); }
+    g.save(); g.globalAlpha = .65; anhBac(66, y, 42); g.restore(); }
   if (NHAN === 'goc') anhBac(90, QY + QH + 64, 60);
   if (gc) TX(gc, 540, QY + QH + 116, 22, { w: 500, col: '#857c73' }); }
 
