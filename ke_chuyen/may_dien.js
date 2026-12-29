@@ -140,10 +140,11 @@ const DANG = {
   cho_vang: { cho: 1, long: '#e3a43f', bung: '#f8e2b0', tai: '#b06d24', vong: RED, be: .86, giong: 'Minh Đức' },
   cho_muc: { cho: 1, long: '#3f3735', bung: '#9a887b', tai: '#221d1c', vong: '#2f7fd0', be: .9, giong: 'Thiền Tâm Đức' },
   nhan_vien: { toc: 'mu', muMau: '#3f8f6b', ao: '#3f8f6b', quan: '#3d4656', giong: 'Adam bựa' },
+  tho_may: { toc: 're', ao: '#f7f7f4', quan: '#3d4656', tapde: '#2f6f8f', giong: 'Hải Đăng' },
   giang_ho: { toc: 'troc', tocMau: '#3b3633', ao: '#26262b', quan: '#1d1d22', kinhDen: 1, dayVang: 1, seo: 1, giong: 'Thanh Bình' }, // người đòi nợ, cho vay nặng lãi
 };
 const VAI = [['cho muc|muc|cho den', 'cho_muc'], ['cho vang|vang|cho|cun', 'cho_vang'], ['em gai|be gai|chau be|con gai nho', 'em_gai'], ['ba noi|ba ngoai|ba cu|^ba$', 'ba'], ['ong noi|ong ngoai|ong cu|^ong$', 'ong'],
-  ['nu tu van|chi tu van|co tu van', 'tu_van_nu'], ['tu van|anh tu van|giam doc|trung tam', 'tu_van'], ['co giao|giang vien nu', 'co_giao'], ['thay|giang vien|giao su', 'thay'],
+  ['tho may', 'tho_may'], ['nu tu van|chi tu van|co tu van', 'tu_van_nu'], ['tu van|anh tu van|giam doc|trung tam', 'tu_van'], ['co giao|giang vien nu', 'co_giao'], ['thay|giang vien|giao su', 'thay'],
   ['doi no|giang ho|chu no|xa hoi den|dan anh|cho vay nang lai|tin dung den', 'giang_ho'], ['ong chu|chu quan|chu xuong|quan doc|sep|moi gioi', 'chu'], ['nhan vien|thu ngan|phuc vu', 'nhan_vien'],
   ['me|ma|u', 'me'], ['bo|ba|cha|thay u', 'bo'], ['co tam|co hang xom|hang xom|ba tam|thim|di|co', 'co'],
   ['ban nu|ban gai|chi|lan|hoa|mai|huong|linh|trang|thao|ngoc|nhung|yen|vy', 'ban_nu'], ['nam|em|toi|con|hien|bac', 'nam'], ['ban|tuan|hung|dung|anh|long|minh|duc|tung|nguoi di truoc', 'ban_nam']];
@@ -684,6 +685,14 @@ function tinh(a, t, w) { // trạng thái một người ở giây t
 /* ================= VẼ NGƯỜI ================= */
 const RH = 72;
 function dauO(p, f) { if (p.nam) return [-172 * f, -104]; if (p.cho) return p.ghe ? [118 * f, -110] : [112 * f, -200]; const hip = [0, -150 + p.hip], r = p.lean * Math.PI / 180, neck = [Math.sin(r) * 132 * f, hip[1] - Math.cos(r) * 132]; return [neck[0] + 4 * f + Math.sin(r) * 60 * f, neck[1] - 64]; }
+function doThoMay(x, y, hy, f, mau) {
+  g.save(); g.lineJoin = g.lineCap = 'round';
+  const d = pts => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); };
+  d([[x - 20, y + 40], [x + 20, y + 40], [x + 36, hy + 42], [x - 36, hy + 42]]); g.closePath(); g.fillStyle = mau; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1d1a18'; g.stroke();
+  d([[x - 17, y + 96], [x + 17, y + 96], [x + 14, y + 120], [x - 14, y + 120]]); g.closePath(); g.stroke();
+  for (const n of [-1, 1]) { d([[x + n * 13, y + 2], [x + n * 25, y + (n > 0 ? 112 : 88)]]); g.lineWidth = 17; g.strokeStyle = '#1d1a18'; g.stroke(); g.lineWidth = 11; g.strokeStyle = '#f5c531'; g.stroke(); g.lineWidth = 2; g.strokeStyle = '#1d1a18'; for (let k = .2; k < 1; k += .16) { const px = x + n * (13 + 12 * k), py = y + 2 + k * (n > 0 ? 110 : 86); d([[px - 5, py], [px + 1, py]]); g.stroke(); } }
+  g.restore();
+}
 function nguoi(o) {
   const c = DANG[o.dang], f = o.f, p = o.p, t = T + (o.ph || 0), m = o.cam, br = s_(2.4, o.ph || 0) * 2.4, LW = 15;
   const D = (q, a, l) => [q[0] + Math.sin(a * Math.PI / 180) * l * f, q[1] + Math.cos(a * Math.PI / 180) * l];
@@ -700,6 +709,7 @@ function nguoi(o) {
   const than = [[neck[0] - v * n[0], neck[1] + 8 - v * n[1]], [neck[0] + v * n[0], neck[1] + 8 + v * n[1]], [hip[0] + e, hip[1] + day], [hip[0] - e, hip[1] + day]];
   P(than, { close: 1, fill: c.ao, w: 8 });
   if (!HALO) { g.save(); g.beginPath(); than.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.clip(); g.fillStyle = 'rgba(20,10,30,.15)'; g.beginPath(); g.moveTo(neck[0] - 60 * f, neck[1] - 20); g.lineTo(neck[0] - 8 * f, neck[1]); g.lineTo(hip[0] - 4 * f, hip[1] + 40); g.lineTo(hip[0] - 80 * f, hip[1] + 40); g.fill(); if (c.cham) for (const [a, b] of [[-14, 34], [14, 56], [-18, 84], [16, 104], [-2, 128]]) { g.fillStyle = c.cham; g.beginPath(); g.arc(neck[0] + a, neck[1] + b, 7, 0, 7); g.fill(); } g.restore(); if (c.cavat) P([[neck[0] + 4 * f, neck[1] + 10], [neck[0] + 13 * f, neck[1] + 56], [neck[0] + 4 * f, neck[1] + 72], [neck[0] - 5 * f, neck[1] + 56]], { close: 1, fill: c.cavat, w: 4 }); }
+    if (c.tapde && !HALO) doThoMay(neck[0], neck[1], hip[1], f, c.tapde);
   // đầu
   const noi = o.noi || 0, tl = (p.tilt + (noi ? s_(9) * 2 * noi : s_(1.7, o.ph || 0) * 1.3)) * f, dx = neck[0] + 4 * f + Math.sin(r) * 60 * f, dy = neck[1] - 64;
   P([[neck[0], neck[1] + 8], [dx, dy + 40]], { w: LW });
@@ -919,6 +929,7 @@ function nguoiQ(o) {
   chan(p.l2); chan(p.l1); P([hip, neck], { w: LW, jit: 1.4 });
   if (o.dang !== 'nam') { const a = c.nu ? 25 : 26, b = c.nu ? 45 : 31, dd = c.nu ? 28 : 8, n = [Math.cos(r), Math.sin(r) * f]; P([[neck[0] - a * n[0], sh[1] - 4 - a * n[1]], [neck[0] + a * n[0], sh[1] - 4 + a * n[1]], [hip[0] + b, hip[1] + dd], [hip[0] - b, hip[1] + dd]], { close: 1, fill: c.ao, w: 7 });
     if (c.cham) for (const [x, y] of [[-12, 30], [12, 52], [-20, 80], [16, 100], [-4, 122]]) E(neck[0] + x, sh[1] + y, 7, 7, c.cham, 0); if (c.cavat) P([[neck[0], sh[1]], [neck[0] + 9, sh[1] + 48], [neck[0], sh[1] + 64], [neck[0] - 9, sh[1] + 48]], { close: 1, fill: c.cavat, w: 4 });
+    if (c.tapde && !HALO) doThoMay(neck[0], sh[1] - 18, hip[1], f, c.tapde);
     if (c.dayVang && !HALO) { g.save(); g.lineWidth = 6; g.strokeStyle = '#e8b93a'; g.beginPath(); g.ellipse(neck[0], sh[1] + 4, 24, 20, 0, .15, Math.PI - .15); g.stroke(); g.restore(); } }
   const tl = (p.tilt + (noi ? s_(10) * 2.2 * noi : s_(1.7, o.ph || 0) * 1.4)) * f, dx = neck[0] + 4 * f + Math.sin(r) * 60 * f, dy = neck[1] - 62, tm = c.tocMau || INK;
   g.save(); g.translate(dx, dy); g.rotate(tl * Math.PI / 180);
@@ -1444,7 +1455,7 @@ function nguoiP(o) {
   { const n = [Math.cos(r), Math.sin(r) * f], a = c.nu ? 19 : 23, b = c.nu ? 50 : 31, dd = c.nu ? 36 : 14, vay = c.nu ? Math.sin(t * 2.2) * 2 : 0, th = [[neck[0] - a * n[0], sh[1] - 12 - a * n[1]], [neck[0] + a * n[0], sh[1] - 12 + a * n[1]], [(neck[0] + hip[0]) / 2 + (a + b) / 2 * .98, (neck[1] + hip[1]) / 2 + 10], [hip[0] + b + vay, hip[1] + dd], [hip[0], hip[1] + dd + 7], [hip[0] - b + vay, hip[1] + dd], [(neck[0] + hip[0]) / 2 - (a + b) / 2 * .98, (neck[1] + hip[1]) / 2 + 10]];
     g.beginPath(); g.moveTo(...th[0]); g.lineTo(...th[1]); g.quadraticCurveTo(...th[2], ...th[3]); g.quadraticCurveTo(...th[4], ...th[5]); g.quadraticCurveTo(...th[6], ...th[0]); g.closePath(); vP(6, ao);
     if (!HALO) { g.save(); g.clip(); g.fillStyle = 'rgba(25,12,40,.20)'; g.beginPath(); g.moveTo(neck[0] - 70 * f, neck[1] - 10); g.lineTo(neck[0] - 6 * f, neck[1]); g.quadraticCurveTo(hip[0] - 2 * f, hip[1] - 50, hip[0] - 12 * f, hip[1] + 60); g.lineTo(hip[0] - 90 * f, hip[1] + 60); g.fill(); if (c.cham || c.nu && c.gia) for (const [x, y] of [[-12, 36], [14, 58], [-20, 84], [18, 104], [-4, 124], [34, 132], [-34, 126]]) { g.beginPath(); g.arc(neck[0] + x, sh[1] + y - 6, c.cham ? 7 : 4, 0, 7); g.fillStyle = c.cham || 'rgba(255,240,245,.7)'; g.fill(); } g.restore(); }
-    if (c.cavat) thP([[neck[0] + 4 * f, sh[1] - 8], [neck[0] + 12 * f, sh[1] + 40], [neck[0] + 4 * f, sh[1] + 56], [neck[0] - 5 * f, sh[1] + 40]], 4, c.cavat); if (c.dayVang && !HALO) { g.beginPath(); g.ellipse(neck[0], sh[1] - 2, 24, 20, 0, .15, Math.PI - .15); g.lineWidth = 6; g.strokeStyle = '#e8b93a'; g.stroke(); } }
+    if (c.cavat) thP([[neck[0] + 4 * f, sh[1] - 8], [neck[0] + 12 * f, sh[1] + 40], [neck[0] + 4 * f, sh[1] + 56], [neck[0] - 5 * f, sh[1] + 40]], 4, c.cavat); if (c.dayVang && !HALO) { g.beginPath(); g.ellipse(neck[0], sh[1] - 2, 24, 20, 0, .15, Math.PI - .15); g.lineWidth = 6; g.strokeStyle = '#e8b93a'; g.stroke(); } if (c.tapde && !HALO) doThoMay(neck[0], sh[1] - 18, hip[1], f, c.tapde); }
   if (th && o.balo && !HALO) { if (th > 0) for (const n of [-1, 1]) thP([[neck[0] + n * 17, sh[1] - 10], [neck[0] + n * 20, sh[1] + 52]], 8, null, '#b8432f'); } if (th < 0 && o.balo) { g.beginPath(); g.roundRect(neck[0] - 40, sh[1] - 8, 80, 108, 20); vP(6, '#b8432f'); if (!HALO) { g.beginPath(); g.roundRect(neck[0] - 27, sh[1] + 44, 54, 40, 9); vP(4.5, '#cf5a44'); } }
   if (th && (p.xedap || p.xemay)) { if (th > 0) xeThang(p, th, 1); for (const n of [-1, 1]) TAY(n); if (th < 0) xeThang(p, th, 1); } if (th < 0 && p.keo) valiThang(B.tay[1][1], -1);
   const tl = (p.tilt + (noi ? s_(10) * 2.2 * noi : s_(1.7, o.ph || 0) * 1.4)) * f, dx = neck[0] + 4 * f + Math.sin(r) * 60 * f, dy = neck[1] - 62, tm = nam ? '#2b2622' : c.tocMau || '#2f2a27', RD = 65;
