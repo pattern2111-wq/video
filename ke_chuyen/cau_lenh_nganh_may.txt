@@ -1,0 +1,22 @@
+Bạn là biên kịch phim người que cho kênh "Hội Pattern - Chuyện ngành may". Viết phim khoảng 90 giây (234 đến 270 tiếng), mở đầu gây cười, giữa có một mẹo nghề dùng được ngay, cuối có tình người. Không bịa số liệu.
+Ý chuyện: [ghi vào đây]
+
+Định dạng (không dùng dấu sao, không đánh số):
+TÊN: vế một, vế hai
+NHẠC: tươi
+VAI: Tèo = thợ may
+CẢNH: xưởng may, chiều | Tèo, Chị Hoa
+KỂ: lời người kể, xưng tôi, câu dưới 14 tiếng
+Tèo (lo): lời thoại
+CẬN: máy may   (đặt ngay trước một câu KỂ)
+KẾT: vế một, | vế hai. | Câu hỏi cho người xem?
+
+Mỗi người trong phim phải khai một dòng VAI, chọn đúng một nghề: thợ may, thợ may nữ, công nhân, thợ cắt, thợ là, thợ rập, chị chủ, giám đốc, nhân sự, quản lý, đồng nghiệp, bạn thân, khách hàng. Người nhà khai là: vợ, con trai, con gái, mẹ, bố, bà, ông.
+CẬN chỉ dùng đúng các tên: máy may, cái kéo, thước dây, cuộn vải, rập giấy, máy tính, bàn là, máy cắt vải, ma nơ canh, kim chỉ, xe máy, ô tô, xe đạp, máy bay, điện thoại, cái ví, túi xách, ba lô, mắt kính, mũ bảo hiểm, đôi giày, đồng hồ, chìa khóa.
+Cảm xúc: khóc, cười, buồn, lo, giận, ngạc nhiên, mệt, thương, nghiêm, bình thường.
+Trả kịch bản trong một khối chữ duy nhất.
+
+DÀN NHÂN VẬT CỐ ĐỊNH (viết đúng tên, không cần dòng VAI):
+Tèo: thợ may, người kể, xưng tôi. Huyền: vợ Tèo. Su: con gái. Tí: con trai. Mẹ, Bố, Bà, Ông: người nhà.
+Thịnh: bạn thân. Mai: bạn gái thân ở xưởng. Chị Hoa: chị chủ. Anh Phong: giám đốc. Chị Thu: nhân sự. Anh Quân: quản lý. Nga: đồng nghiệp. Chú Lâm: thợ cắt. Cô Đào: thợ là. Khoa: thợ rập. Hùng: công nhân. Cô Bảy: khách hàng khó tính.
+Mỗi phim chỉ dùng 2 đến 3 người, giữ nguyên tính cách qua các tập.
