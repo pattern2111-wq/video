@@ -1363,7 +1363,7 @@ function drawQ(ctx, tl, t, env, ngang) {
 
 function anhBac(cx, cy, r) { // hình đại diện người kể: người que đeo balo trên nền vàng tròn
   g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = YEL; g.fill(); g.clip(); const s = r / 100, o = sd; sd = 4242;
-  g.translate(cx - 6 * s, cy + 335 * s); g.scale(s, s); nguoiQ({ dang: 'nam', f: 1, p: { ...GOC, look: .2 }, cam: 'cuoi', noi: 0, ph: .2, balo: 1 }); sd = o; g.restore();
+  g.translate(cx - 6 * s, cy + 335 * s); g.scale(s, s); nguoiQ({ dang: 'tho_may', f: 1, p: { ...GOC, look: .2 }, cam: 'cuoi', noi: 0, ph: .2 }); sd = o; g.restore();
   g.beginPath(); g.arc(cx, cy, r, 0, 7); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
 function anhCho(cx, cy, r) { // hình đại diện kênh YouTube: chó Vàng nằm trên nền vàng tròn
   g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = '#7fc4e8'; g.fill(); g.clip(); const s = r / 92, o = sd; sd = 4343;
